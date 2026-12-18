@@ -22,6 +22,7 @@ export const ITEMS = {
   CONTROL_MODULE_VOLTAGE: { label: "車両電圧", unit: "V", format: 1 },
   COOLANT_TEMP: { label: "水温", unit: "℃", format: 0, tone: coolantTone },
   INTAKE_TEMP: { label: "吸気温", unit: "℃", format: 0 },
+  cabin_temp: { label: "車内温度", unit: "℃", format: 1 },
   INTAKE_PRESSURE: { label: "吸気圧", unit: "kPa", format: 0 },
   BAROMETRIC_PRESSURE: { label: "大気圧", unit: "kPa", format: 0 },
   MAF: { label: "MAF", unit: "g/s", format: 1 },

@@ -54,3 +54,8 @@ ACCEL_FWD_MIN_KMH = 10       # この車速未満では前方向を学習しな�
 ACCEL_FWD_MIN_G = 0.08       # この加減速未満では前方向を学習しない [g]
 ACCEL_FWD_LEARN_WEIGHT = 0.3 # 学習量がこれを超えたら前方向を学習済みとする
 ACCEL_SAVE_SEC = 60          # 学習した補正値を保存する間隔 [秒]
+
+# 温度センサー(PJ85775・LM75互換)の接続設定。加速度センサーと同じI2Cにつなぐ
+TEMP_I2C_BUS = 1
+TEMP_I2C_ADDR = 0x48
+TEMP_READ_SEC = 1.0  # 温度を読む間隔 [秒]

@@ -62,7 +62,7 @@ export const detailTrip = createDetailPage({
   title: "詳細データ(トリップ・その他)",
   keys: [
     "trip_km", "trip_fuel_l", "trip_kmpl", "trip_cost_yen",
-    "cost_per_km", "fuel_price", "fuel_lph", "SPEED",
+    "cost_per_km", "fuel_price", "fuel_lph", "cabin_temp",
     "ACCELERATOR_POS_E", "THROTTLE_POS_B", "RELATIVE_THROTTLE_POS", "THROTTLE_ACTUATOR",
     "COMMANDED_EGR", "EGR_ERROR", "EVAPORATIVE_PURGE", "obd_cycle_sec",
   ],
