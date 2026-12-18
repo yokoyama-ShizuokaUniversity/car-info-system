@@ -6,11 +6,18 @@ const MAX_SHOWN = 99.9;                 // 数字の上限(燃料カット中も
 const DIGITS = 4;                       // 「99.9」の文字数(この幅で固定)
 const TICKS = [0, 12.5, 25, 37.5, 50];  // 目盛り線の位置 [km/L]
 const LABELS = [0, 25, 50];             // 数字を付ける目盛り(長い線になる)
+const LOW_RATIO = 0.5;                   // 平均のこの割合未満はオレンジ
 
-function colorFor(kmpl) {
-  if (kmpl < 15) return "var(--bad)";
-  if (kmpl < 25) return "var(--mid)";
-  return "var(--good)";
+// バーの色:平均燃費と比べて決める(平均がまだないときは固定の値で決める)
+function colorFor(kmpl, avg) {
+  if (isEmpty(avg)) {
+    if (kmpl < 15) return "var(--bad)";
+    if (kmpl < 25) return "var(--mid)";
+    return "var(--good)";
+  }
+  if (kmpl >= avg) return "var(--good)";             // 平均以上:青
+  if (kmpl >= avg * LOW_RATIO) return "var(--mid)";  // 平均未満:黄
+  return "var(--bad)";                                // 平均の半分未満:オレンジ
 }
 
 // km/L → バー上の位置 [%]
@@ -109,7 +116,7 @@ export function createFuelGauge() {
     const target = Math.min(d.fuel_kmpl, MAX_SHOWN);
     shown = shown === null ? target : shown + (target - shown) * SMOOTH;
     value.textContent = fixedWidth(shown.toFixed(1), DIGITS);
-    setBar(shown, colorFor(shown));
+    setBar(shown, colorFor(shown, d.trip_kmpl));
   }
 
   return { el, update };
