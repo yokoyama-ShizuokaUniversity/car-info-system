@@ -49,10 +49,14 @@ body {
 /* 下端の帯 */
 .footer { height: 4.2rem; flex-shrink: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; border-top: 1px solid var(--line); font-size: 1.7rem; color: var(--sub); }
 .status { display: flex; align-items: center; gap: 2.4rem; }
-.conn { display: flex; align-items: center; gap: 1rem; }
-.status-dot { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--bad); }
-.status-dot.ok { background: var(--good); }
-.status-dot.wait { background: var(--mid); }
+.status-icons { display: flex; align-items: center; gap: 1.6rem; }
+.status-icon { display: flex; align-items: center; gap: 0.4rem; color: var(--bad); }
+.status-icon[data-level="ok"] { color: var(--good); }
+.status-icon[data-level="wait"] { color: var(--mid); }
+.status-icon svg { width: 2.6rem; height: 2.6rem; }
+.status-sats { font-size: 1.4rem; color: var(--sub); }
+.cabin-temp { display: flex; align-items: center; gap: 0.4rem; }
+.cabin-temp svg { width: 2.2rem; height: 2.2rem; }
 .dots { display: flex; justify-content: center; align-items: center; gap: 0.2rem; }
 .dot { display: flex; align-items: center; justify-content: center; width: 3.2rem; height: 3.2rem; padding: 0; border: none; background: none; color: var(--dot-off); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .dot.active { color: var(--text); }
@@ -67,12 +71,12 @@ body {
 .fuel-label { font-size: 1.4rem; color: var(--sub); }
 .fuel-cut { padding: 0.3rem 1rem; border-radius: 99rem; background: var(--good); color: #000000; font-size: 1.4rem; font-weight: 500; white-space: nowrap; }
 .fuel-line { display: flex; align-items: baseline; gap: 0.8rem; }
-.fuel-value { font-size: 9.6rem; font-weight: 600; line-height: 0.85; }
+.fuel-value { font-size: 8.6rem; font-weight: 600; line-height: 0.85; }
 .fuel-unit { font-size: 2.4rem; font-weight: 500; color: var(--sub); }
 .fuel-avg { margin-left: auto; display: flex; align-items: baseline; gap: 0.4rem; white-space: nowrap; }
 .fuel-avg-label { font-size: 1.3rem; color: var(--sub); }
 .fuel-avg-value { font-size: 3.6rem; font-weight: 600; }
-.fuel-avg-unit { font-size: 1.4rem; color: var(--sub); }
+.fuel-avg-unit { min-width: 3.4rem; font-size: 1.4rem; color: var(--sub); } /* 車両電圧の「V」と同じ幅 */
 .fuel-track { position: relative; margin-top: 0.4rem; }
 .fuel-bar { height: 1.8rem; border-radius: 0.9rem; background: var(--line); overflow: hidden; }
 .fuel-fill { width: 0; height: 100%; border-radius: 0.9rem; background-color: var(--good); transition: width 0.3s ease-out, background-color 0.3s; }
@@ -107,9 +111,8 @@ body {
 .hint { margin: 0; font-size: 1.3rem; color: var(--sub); }
 .close { align-self: flex-end; min-height: 4.4rem; padding: 0 2.4rem; border: none; border-radius: 0.8rem; background: var(--good); color: #000000; font-family: inherit; font-size: 1.6rem; font-weight: 500; }
 
-/* 下端の帯の右側(GPSの状態と時計) */
+/* 下端の帯の右側(電源ボタン・車内温度・時計) */
 .footer-right { justify-self: end; display: flex; align-items: center; gap: 1.8rem; }
-.status-dot.wait { background: var(--mid); }
 
 /* 画面の縦横比のお知らせ */
 .aspect-note { position: fixed; top: 0.8rem; left: 50%; transform: translateX(-50%); padding: 0.4rem 1.2rem; border-radius: 99rem; background: #2A2A2A; color: var(--text); font-size: 1.2rem; pointer-events: none; }

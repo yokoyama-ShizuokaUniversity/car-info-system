@@ -11,7 +11,19 @@
 <main class="pager" id="pager"></main>
 <footer class="footer">
   <div class="status">
-    <span class="conn"><span class="status-dot" id="status-dot"></span><span id="status-text">接続待ち</span></span>
+    <span class="status-icons">
+      <span class="status-icon" id="obd-icon" role="img" aria-label="OBD未接続">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6.5 9H16L18 11V16L16 18H8.5L6.5 16Z M9.5 9V6.5H13.5V9 M8 6.5H15 M6.5 12.5H4 M4 10.5V14.5 M18 12.5H20.5V15.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <span class="status-icon" id="gps-icon" role="img" aria-label="GPS --">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.5 8.5L15.5 13.5L13.5 15.5L8.5 10.5Z M6.5 3.5L9.5 6.5L6.5 9.5L3.5 6.5Z M8 8L9.5 9.5 M17.5 14.5L20.5 17.5L17.5 20.5L14.5 17.5Z M14.5 14.5L16 16 M4.5 15.5A4 4 0 0 0 8.5 19.5 M2.5 15.5A6 6 0 0 0 8.5 21.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>
+        </svg>
+        <span class="status-sats num" id="gps-sats"></span>
+      </span>
+    </span>
     <span>TRIP <span class="num" id="trip">--</span> km</span>
   </div>
   <div class="dots" id="dots"></div>
@@ -22,7 +34,14 @@
         <path d="M4.3 3.9 A5.4 5.4 0 1 0 11.7 3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
       </svg>
     </button>
-    <span class="conn"><span class="status-dot" id="gps-dot"></span><span id="gps-text">GPS --</span></span>
+    <span class="cabin-temp" role="img" aria-label="車内温度">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 13.5V5A2 2 0 0 1 14 5V13.5A4 4 0 1 1 10 13.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+        <path d="M12 15V8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        <circle cx="12" cy="16.5" r="1.7" fill="currentColor"></circle>
+      </svg>
+      <span class="num"><span id="cabin-temp">--</span>℃</span>
+    </span>
     <span class="clock num" id="clock">--:--</span>
   </div>
 </footer>

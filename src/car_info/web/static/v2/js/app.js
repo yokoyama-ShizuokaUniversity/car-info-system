@@ -80,7 +80,14 @@ function gpsStatus(d) {
   return { text: `GPS測位中(衛星${d.gps_sats ?? "--"})`, level: "ok" };
 }
 
-// 下端の帯(接続状態・区間距離)
+// 状態のアイコンの色と読み上げ用の文字を設定する(level: ok / wait / bad)
+function setStatusIcon(el, level, text) {
+  el.dataset.level = level;
+  el.setAttribute("aria-label", text);
+  el.title = text;
+}
+
+// 下端の帯(接続状態のアイコン・区間距離・車内温度)
 function updateFooter(d) {
   const stale = Date.now() - status.lastObdChange > STALE_MS;
   let text;
@@ -89,13 +96,12 @@ function updateFooter(d) {
   else if (!d || d.obd_status !== "接続中") text = "OBD未接続";
   else if (stale) text = "データ停止中";
   else { text = "OBD接続中"; ok = true; }
-  $("status-text").textContent = text;
-  $("status-dot").classList.toggle("ok", ok);
+  setStatusIcon($("obd-icon"), ok ? "ok" : "bad", text);
   if (d) $("trip").textContent = fmt(d.trip_km, 1);
   const gps = gpsStatus(d);
-  $("gps-text").textContent = gps.text;
-  $("gps-dot").classList.toggle("ok", gps.level === "ok");
-  $("gps-dot").classList.toggle("wait", gps.level === "wait");
+  setStatusIcon($("gps-icon"), gps.level, gps.text);
+  $("gps-sats").textContent = gps.level === "ok" ? (d.gps_sats ?? "") : "";
+  $("cabin-temp").textContent = fmt(d?.cabin_temp, 1);
 }
 
 function tick() {

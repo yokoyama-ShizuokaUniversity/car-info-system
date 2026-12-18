@@ -50,7 +50,9 @@ export default {
     speedRow.innerHTML = `
       <div class="meter-speed-left">
         <div class="meter-speed-line">
-          <span class="label">GPS</span>
+          <svg class="meter-speed-icon" viewBox="0 0 24 24" role="img" aria-label="GPS速度">
+            <path d="M10.5 8.5L15.5 13.5L13.5 15.5L8.5 10.5Z M6.5 3.5L9.5 6.5L6.5 9.5L3.5 6.5Z M8 8L9.5 9.5 M17.5 14.5L20.5 17.5L17.5 20.5L14.5 17.5Z M14.5 14.5L16 16 M4.5 15.5A4 4 0 0 0 8.5 19.5 M2.5 15.5A6 6 0 0 0 8.5 21.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>
+          </svg>
           <span class="meter-speed-value num">${fixedWidth("--", 3)}</span>
           <span class="meter-speed-unit num">km/h</span>
         </div>
@@ -62,7 +64,10 @@ export default {
       </div>
       <div class="meter-speed-right">
         <span class="meter-volt">
-          <span class="meter-volt-label">車両電圧</span>
+          <svg class="meter-volt-icon" viewBox="0 0 24 24" role="img" aria-label="車両電圧">
+            <rect x="3" y="8" width="18" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+            <path d="M6.5 8V6H9.5V8 M14.5 8V6H17.5V8 M6.5 13.5H10 M8.25 11.75V15.25 M14 13.5H17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           <span class="meter-volt-value num">${fixedWidth("--.-", 4)}</span>
           <span class="meter-volt-unit num">V</span>
         </span>
@@ -70,7 +75,7 @@ export default {
     const idle = createIdleIcon();
     const eco = createEcoIcon();
     const ecoJudge = createEcoJudge();
-    speedRow.querySelector(".meter-speed-right").appendChild(idle.el);
+    speedRow.querySelector(".meter-speed-right").prepend(idle.el); // 電圧の数字を右端にそろえるため、電圧の左に置く
     const fuel = createFuelGauge();
     let chipSetting = loadChips();
     let chips = createChips(chipSetting.keys.slice(0, chipSetting.count));
